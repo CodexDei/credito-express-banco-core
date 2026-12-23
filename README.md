@@ -11,7 +11,7 @@ MVP para que un asesor solicite créditos de libre inversión y reciba una evalu
 | Conector personalizado `CreditoExpress` | Listo, probado con respuesta 200 |
 | Flujo A: generación del folio | Listo, probado |
 | Flujo B: recepción del resultado | Listo, probado |
-| App de Power Apps | Pendiente |
+| App de Power Apps: registro e historial | Listo, probada de extremo a extremo |
 
 ## Arquitectura
 
@@ -20,6 +20,15 @@ MVP para que un asesor solicite créditos de libre inversión y reciba una evalu
 3. La app llama a la API mediante el conector.
 4. La API valida, espera de 6 a 10 segundos, calcula el score y avisa el resultado a `callbackUrl`.
 5. El Flujo B actualiza la solicitud en SharePoint.
+6. La app notifica el resultado al asesor. El historial muestra las solicitudes con `Procesado = false`.
+
+Las fórmulas de la app y las expresiones de los flujos están en [power-platform.md](power-platform.md).
+
+### Decisiones
+
+- **Cada flujo actualiza solo sus columnas.** El Flujo A revisa la lista cada cierto tiempo y puede terminar después del B. Si ambos escribieran `Procesado`, el A borraría el resultado del B.
+- **La app guarda antes de llamar a la API.** Así usa el ID como `ticketId` y la solicitud no se pierde si la API falla.
+- **La app y la API validan.** La app avisa rápido al asesor; la API protege los datos aunque la llamen desde otro lugar.
 
 ## API
 
@@ -62,4 +71,7 @@ npm test -- run
 
 ## Limitaciones
 
-La API no tiene autenticación porque es un MVP con datos ficticios. En producción se protegería con OAuth o una clave de API.
+- La API no tiene autenticación porque es un MVP con datos ficticios. En producción se protegería con OAuth o una clave de API.
+- El Flujo B usa el desencadenador HTTP y recibe el resultado en `callbackUrl`; no es un desencadenador propio del conector.
+- La app contiene la dirección del Flujo B, que es secreta. En producción se manejaría desde el servidor.
+- El conector personalizado es Premium: cada usuario de la app necesita licencia.
