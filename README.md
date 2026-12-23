@@ -10,7 +10,7 @@ MVP para que un asesor solicite créditos de libre inversión y reciba una evalu
 | API en Cloudflare Workers | Listo, publicada y probada |
 | Conector personalizado `CreditoExpress` | Listo, probado con respuesta 200 |
 | Flujo A: generación del folio | Listo, probado |
-| Flujo B: recepción del resultado | Pendiente |
+| Flujo B: recepción del resultado | Listo, probado |
 | App de Power Apps | Pendiente |
 
 ## Arquitectura
